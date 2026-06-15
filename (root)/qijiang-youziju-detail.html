@@ -3,870 +3,648 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>綦江游子居・企业文化宣传详情页</title>
-  <meta name="description" content="綦江游子居，重庆綦江近郊山野烧烤、休闲聚会、团建活动、桌游剧本杀、短途野炊一站式休闲空间。" />
+  <title>优选股 | 股票行情首页</title>
+  <meta name="description" content="简约金融风股票行情首页，支持分类浏览、搜索、排序与分页。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <style>
     :root {
-      --wood: #111111;
-      --wood-dark: #000000;
-      --leaf: #4b4b4b;
-      --sage: #eeeeee;
-      --cream: #f7f7f7;
-      --paper: #ffffff;
-      --ink: #111111;
-      --muted: #666666;
-      --line: rgba(0, 0, 0, .12);
-      --shadow: 0 18px 52px rgba(0, 0, 0, .08);
+      --bg: #f4f7fb;
+      --panel: rgba(255, 255, 255, 0.9);
+      --panel-solid: #ffffff;
+      --text: #162033;
+      --muted: #6d778b;
+      --line: #e7edf5;
+      --brand: #1f5eff;
+      --brand-2: #0eb7a7;
+      --red: #e5484d;
+      --green: #16a34a;
+      --gold: #d49b1d;
+      --shadow: 0 18px 40px rgba(22, 32, 51, 0.08);
+      --radius: 18px;
     }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
     body {
       margin: 0;
-      font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", Arial, sans-serif;
-      color: var(--ink);
-      background: var(--cream);
-      line-height: 1.7;
+      font-family: "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(31, 94, 255, 0.10), transparent 28%),
+        radial-gradient(circle at top right, rgba(14, 183, 167, 0.10), transparent 24%),
+        linear-gradient(180deg, #f8fbff 0%, var(--bg) 100%);
     }
-
-    img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      filter: grayscale(100%) contrast(1.04);
+    a { color: inherit; text-decoration: none; }
+    .app {
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
     }
-
-    a {
-      color: inherit;
-      text-decoration: none;
+    .container {
+      width: min(1440px, calc(100% - 32px));
+      margin: 0 auto;
     }
-
-    .page-shell {
-      overflow: hidden;
-    }
-
     .topbar {
-      position: fixed;
-      z-index: 20;
+      position: sticky;
       top: 0;
-      left: 0;
-      right: 0;
-      height: 68px;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      background: rgba(244, 247, 251, 0.72);
+      border-bottom: 1px solid rgba(231, 237, 245, 0.9);
+    }
+    .topbar-inner {
+      display: grid;
+      grid-template-columns: auto auto 1fr auto;
+      gap: 18px;
+      align-items: center;
+      padding: 18px 0;
+    }
+    .brand {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      padding: 0 clamp(18px, 5vw, 72px);
-      color: #fff;
-      background: linear-gradient(180deg, rgba(0, 0, 0, .72), rgba(0, 0, 0, 0));
+      gap: 12px;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: 0.3px;
     }
-
-    .brand-mark {
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 100%);
+      box-shadow: 0 10px 24px rgba(31, 94, 255, 0.24);
+    }
+    .market-strip {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-weight: 800;
-      letter-spacing: 0;
-    }
-
-    .brand-mark::before {
-      content: "";
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 50% 38%, #ffffff 0 26%, #8a8a8a 27% 49%, #111111 50% 100%);
-      border: 2px solid rgba(255, 255, 255, .82);
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      gap: clamp(14px, 2vw, 28px);
-      font-size: 14px;
-    }
-
-    .nav a {
-      opacity: .9;
-    }
-
-    .hero {
-      min-height: 92vh;
-      position: relative;
-      display: grid;
-      place-items: center;
-      isolation: isolate;
-      color: #fff;
-      padding: 100px 22px 88px;
-      background:
-        linear-gradient(180deg, rgba(0, 0, 0, .18), rgba(0, 0, 0, .78)),
-        url("https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=1800&q=82") center/cover;
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      inset: auto 0 0 0;
-      height: 34%;
-      z-index: -1;
-      background: linear-gradient(180deg, rgba(247, 247, 247, 0), var(--cream));
-    }
-
-    .hero-content {
-      width: min(980px, 100%);
-      text-align: center;
-      padding-top: 24px;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 18px;
-      font-size: 14px;
-      color: #e8e8e8;
-    }
-
-    .eyebrow::before,
-    .eyebrow::after {
-      content: "";
-      width: 38px;
-      height: 1px;
-      background: rgba(255, 255, 255, .72);
-    }
-
-    h1,
-    h2,
-    h3,
-    p {
-      margin: 0;
-    }
-
-    h1 {
-      font-size: clamp(52px, 8vw, 112px);
-      line-height: 1;
-      font-weight: 900;
-      letter-spacing: 0;
-      text-shadow: 0 10px 36px rgba(0, 0, 0, .28);
-    }
-
-    .hero-subtitle {
-      margin-top: 18px;
-      font-size: clamp(19px, 2.5vw, 32px);
-      font-weight: 700;
-    }
-
-    .hero-slogan {
-      margin: 14px auto 0;
-      max-width: 680px;
-      color: rgba(255, 255, 255, .88);
-      font-size: clamp(15px, 1.5vw, 19px);
-    }
-
-    .hero-actions {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 34px;
-    }
-
-    .btn {
-      min-height: 48px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 24px;
+      padding: 10px 14px;
       border-radius: 999px;
-      font-weight: 800;
-      border: 1px solid rgba(255, 255, 255, .34);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, .16);
+      background: rgba(255,255,255,.8);
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 18px rgba(22, 32, 51, 0.04);
+      white-space: nowrap;
     }
-
-    .btn.primary {
-      background: #ffffff;
-      color: var(--wood-dark);
-    }
-
-    .btn.ghost {
-      color: #fff;
-      background: rgba(255, 255, 255, .14);
-      backdrop-filter: blur(8px);
-    }
-
-    .section {
-      padding: clamp(66px, 8vw, 116px) clamp(18px, 5vw, 72px);
-    }
-
-    .inner {
-      width: min(1160px, 100%);
-      margin: 0 auto;
-    }
-
-    .section-head {
-      margin-bottom: clamp(28px, 4vw, 48px);
-    }
-
-    .section-kicker {
-      color: var(--leaf);
-      font-weight: 900;
-      font-size: 14px;
-      margin-bottom: 8px;
-    }
-
-    h2 {
-      font-size: clamp(30px, 4.2vw, 52px);
-      line-height: 1.15;
-      letter-spacing: 0;
-      color: var(--wood-dark);
-    }
-
-    .section-lead {
-      max-width: 760px;
-      margin-top: 16px;
+    .market-strip .label {
       color: var(--muted);
-      font-size: 17px;
+      font-size: 13px;
     }
-
-    .about-grid,
-    .food-grid,
-    .contact-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr);
-      gap: clamp(28px, 5vw, 64px);
+    .market-item {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      font-size: 14px;
+    }
+    .market-item strong { font-size: 17px; }
+    .market-item.up strong, .market-item.up .value { color: var(--red); }
+    .market-item.down strong, .market-item.down .value { color: var(--green); }
+    .search-wrap {
+      display: flex;
+      justify-content: flex-end;
+    }
+    .search-box {
+      width: min(480px, 100%);
+      display: flex;
       align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.9);
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 22px rgba(22, 32, 51, 0.05);
     }
-
-    .image-frame {
-      min-height: 460px;
-      border-radius: 8px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      background: var(--sage);
+    .search-box input {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      font-size: 14px;
+      color: var(--text);
     }
-
-    .copy-panel {
-      padding: clamp(8px, 2vw, 18px) 0;
+    .search-box .hint {
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
     }
-
-    .copy-panel p + p {
-      margin-top: 18px;
+    .hero {
+      padding: 22px 0 12px;
     }
-
-    .quote-line {
-      margin-top: 24px;
-      padding-left: 18px;
-      border-left: 4px solid var(--leaf);
-      color: var(--wood-dark);
-      font-weight: 800;
-      font-size: 19px;
-    }
-
-    .values-band {
-      background: #ffffff;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .value-grid,
-    .business-grid,
-    .scene-grid,
-    .package-grid {
+    .hero-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 18px;
+      gap: 16px;
     }
-
-    .value-card,
-    .business-card,
-    .scene-card,
-    .package-card {
-      min-height: 188px;
-      padding: 24px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, .74);
-      border: 1px solid var(--line);
-      box-shadow: 0 10px 32px rgba(0, 0, 0, .05);
+    .stat-card {
+      padding: 18px;
+      border-radius: var(--radius);
+      background: var(--panel);
+      border: 1px solid rgba(231, 237, 245, 0.92);
+      box-shadow: var(--shadow);
     }
-
-    .icon {
-      width: 46px;
-      height: 46px;
+    .stat-card .title {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .stat-card .value {
+      margin-top: 10px;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+    .stat-card .sub {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .main {
+      flex: 1;
+      padding: 18px 0 28px;
+    }
+    .layout {
       display: grid;
-      place-items: center;
-      margin-bottom: 18px;
-      border-radius: 50%;
-      color: #fff;
-      background: var(--leaf);
-      font-size: 23px;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
     }
-
-    h3 {
-      font-size: 21px;
-      color: var(--wood-dark);
-      line-height: 1.25;
+    .panel {
+      background: var(--panel);
+      border: 1px solid rgba(231, 237, 245, 0.92);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
     }
-
-    .card-text {
+    .side-panel {
+      padding: 18px;
+      position: sticky;
+      top: 104px;
+    }
+    .panel-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .category-list {
+      display: grid;
+      gap: 10px;
+    }
+    .category-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: #fff;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+    .category-item:hover,
+    .category-item.active {
+      border-color: rgba(31, 94, 255, 0.25);
+      box-shadow: 0 10px 20px rgba(31, 94, 255, 0.08);
+      transform: translateY(-1px);
+    }
+    .category-item span:last-child {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .content-panel {
+      padding: 18px;
+    }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .toolbar .meta {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(31, 94, 255, 0.08);
+      color: var(--brand);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .table-wrap {
+      overflow: hidden;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+    }
+    .stock-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+    }
+    .stock-table thead th {
+      background: #f8fbff;
+      color: #506079;
+      text-align: left;
+      font-size: 13px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      user-select: none;
+      cursor: pointer;
+    }
+    .stock-table tbody td {
+      padding: 14px 16px;
+      border-bottom: 1px solid #f1f4f9;
+      font-size: 14px;
+    }
+    .stock-table tbody tr:hover { background: #fafcff; }
+    .code {
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .price, .volume, .open, .prev {
+      font-variant-numeric: tabular-nums;
+    }
+    .up { color: var(--red); font-weight: 700; }
+    .down { color: var(--green); font-weight: 700; }
+    .neutral { color: var(--text); }
+    .sort-indicator {
+      margin-left: 6px;
+      color: #91a0b8;
+      font-size: 12px;
+    }
+    .pagination {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 16px;
+      flex-wrap: wrap;
+    }
+    .pager {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pager button, .pager select {
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 0 12px;
+      color: var(--text);
+      font-size: 13px;
+    }
+    .pager button {
+      min-width: 38px;
+      cursor: pointer;
+    }
+    .pager button:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+    }
+    .footer-note {
       margin-top: 10px;
       color: var(--muted);
-      font-size: 15px;
+      font-size: 12px;
     }
-
-    .gallery {
-      display: grid;
-      grid-template-columns: 1.25fr .75fr .85fr;
-      grid-template-rows: 250px 250px;
-      gap: 16px;
-    }
-
-    .gallery-item {
-      position: relative;
-      overflow: hidden;
-      border-radius: 8px;
-      background: var(--sage);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, .06);
-    }
-
-    .gallery-item:first-child {
-      grid-row: span 2;
-    }
-
-    .gallery-caption {
-      position: absolute;
-      left: 14px;
-      right: 14px;
-      bottom: 14px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      color: #fff;
-      font-weight: 800;
-      background: rgba(0, 0, 0, .58);
-      backdrop-filter: blur(6px);
-    }
-
-    .business-section {
-      background: linear-gradient(180deg, var(--cream), #eeeeee);
-    }
-
-    .business-card {
-      min-height: 160px;
-      background: #ffffff;
-    }
-
-    .business-card strong {
-      display: block;
-      font-size: 28px;
-      color: var(--leaf);
-      line-height: 1;
-      margin-bottom: 16px;
-    }
-
-    .package-card {
-      grid-column: span 2;
-      min-height: 232px;
-      background: #ffffff;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .package-card.featured {
-      background: #000000;
-      color: #fff;
-      border-color: transparent;
-    }
-
-    .package-card.featured h3,
-    .package-card.featured .price,
-    .package-card.featured .card-text {
-      color: #fff;
-    }
-
-    .price {
-      margin-top: 12px;
-      color: var(--wood-dark);
-      font-size: 36px;
-      font-weight: 900;
-      line-height: 1;
-    }
-
-    .price small {
-      color: var(--muted);
-      font-size: 14px;
-      font-weight: 600;
-      text-decoration: line-through;
-    }
-
-    .tag-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 18px;
-    }
-
-    .tag {
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: rgba(0, 0, 0, .06);
-      color: var(--leaf);
-      font-size: 13px;
-      font-weight: 800;
-    }
-
-    .featured .tag {
-      background: rgba(255, 255, 255, .14);
-      color: #f3f3f3;
-    }
-
-    .food-image {
-      min-height: 520px;
-    }
-
-    .signature-list {
-      display: grid;
-      gap: 12px;
-      margin-top: 24px;
-    }
-
-    .signature-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 13px 0;
-      border-bottom: 1px solid var(--line);
-      color: var(--wood-dark);
-      font-weight: 800;
-    }
-
-    .signature-item span {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--leaf);
-      flex: 0 0 auto;
-    }
-
-    .scene-card {
-      min-height: 132px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      font-weight: 900;
-      color: var(--wood-dark);
-      background: linear-gradient(180deg, #ffffff, #efefef);
-    }
-
-    .rules {
-      margin-top: 34px;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .rule {
-      padding: 20px;
-      border-radius: 8px;
-      background: rgba(0, 0, 0, .045);
-      color: var(--wood-dark);
-      font-weight: 800;
-      border: 1px solid rgba(0, 0, 0, .12);
-    }
-
-    .contact {
-      color: #fff;
-      background:
-        linear-gradient(90deg, rgba(0, 0, 0, .9), rgba(0, 0, 0, .62)),
-        url("https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=1700&q=80") center/cover;
-    }
-
-    .contact h2,
-    .contact h3 {
-      color: #fff;
-    }
-
-    .contact .section-kicker,
-    .contact .section-lead,
-    .contact .card-text {
-      color: rgba(255, 255, 255, .82);
-    }
-
-    .contact-box {
-      padding: clamp(26px, 4vw, 42px);
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, .22);
-      background: rgba(255, 255, 255, .1);
-      backdrop-filter: blur(10px);
-    }
-
-    .contact-list {
-      display: grid;
-      gap: 18px;
-      margin-top: 26px;
-    }
-
-    .contact-item {
-      padding-bottom: 18px;
-      border-bottom: 1px solid rgba(255, 255, 255, .2);
-    }
-
-    .contact-item b {
-      display: block;
-      color: #f3f3f3;
-      margin-bottom: 4px;
-    }
-
-    .footer {
-      padding: 34px 22px;
-      text-align: center;
-      color: var(--muted);
-      background: #eeeeee;
-      border-top: 1px solid var(--line);
-    }
-
-    .footer b {
-      display: block;
-      margin-bottom: 6px;
-      color: var(--wood-dark);
-      font-size: 20px;
-    }
-
-    @media (max-width: 960px) {
-      .nav {
-        display: none;
-      }
-
-      .about-grid,
-      .food-grid,
-      .contact-grid {
+    @media (max-width: 1180px) {
+      .topbar-inner {
         grid-template-columns: 1fr;
       }
-
-      .value-grid,
-      .business-grid,
-      .scene-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+      .search-wrap { justify-content: stretch; }
+      .search-box { width: 100%; }
+      .layout {
+        grid-template-columns: 1fr;
       }
-
-      .gallery {
+      .side-panel { position: static; }
+      .hero-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 720px) {
+      .container { width: min(100% - 20px, 100%); }
+      .hero-grid { grid-template-columns: 1fr; }
+      .stock-table thead { display: none; }
+      .stock-table tbody tr {
+        display: grid;
         grid-template-columns: 1fr 1fr;
-        grid-template-rows: 240px 240px 240px;
+        gap: 8px 12px;
+        padding: 14px 16px;
+        border-bottom: 1px solid #f1f4f9;
       }
-
-      .gallery-item:first-child {
-        grid-column: span 2;
-        grid-row: auto;
+      .stock-table tbody td {
+        padding: 0;
+        border: 0;
       }
-
-      .rules {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .topbar {
-        height: 58px;
-        padding-inline: 16px;
-      }
-
-      .hero {
-        min-height: 88vh;
-        padding: 86px 18px 76px;
-      }
-
-      .eyebrow::before,
-      .eyebrow::after {
-        width: 22px;
-      }
-
-      .hero-actions {
-        align-items: stretch;
-        flex-direction: column;
-      }
-
-      .btn {
-        width: 100%;
-      }
-
-      .image-frame,
-      .food-image {
-        min-height: 320px;
-      }
-
-      .value-grid,
-      .business-grid,
-      .scene-grid,
-      .package-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .package-card {
-        grid-column: auto;
-      }
-
-      .gallery {
-        display: flex;
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        padding-bottom: 8px;
-      }
-
-      .gallery-item {
-        min-width: 82%;
-        height: 280px;
-        scroll-snap-align: start;
+      .stock-table tbody td::before {
+        content: attr(data-label);
+        display: block;
+        margin-bottom: 4px;
+        color: var(--muted);
+        font-size: 12px;
       }
     }
   </style>
 </head>
 <body>
-  <main class="page-shell">
-    <header class="topbar" aria-label="页面导航">
-      <a class="brand-mark" href="#top">綦江游子居</a>
-      <nav class="nav">
-        <a href="#about">品牌故事</a>
-        <a href="#values">品牌理念</a>
-        <a href="#environment">环境配套</a>
-        <a href="#packages">套餐菜品</a>
-        <a href="#contact">地址预订</a>
-      </nav>
+  <div id="app" class="app">
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand">
+          <div class="brand-badge">股</div>
+          <div>
+            <div>优选股</div>
+            <div style="font-size:12px;color:var(--muted);font-weight:500;">Stock Market Dashboard</div>
+          </div>
+        </div>
+        <div class="market-strip">
+          <span class="label">大盘指数</span>
+          <span class="market-item" :class="marketChange >= 0 ? 'up' : 'down'">
+            <strong>{{ indexName }}</strong>
+            <span class="value">{{ indexValue }}</span>
+            <span>{{ marketChange >= 0 ? '+' : '' }}{{ marketChange.toFixed(2) }}%</span>
+          </span>
+        </div>
+        <div class="search-wrap">
+          <div class="search-box">
+            <input v-model.trim="keyword" type="text" placeholder="输入股票代码/名称搜索，例如 600519 或 贵州茅台" />
+            <span class="hint">Enter 搜索</span>
+          </div>
+        </div>
+        <div class="market-strip">
+          <span class="label">涨跌家数</span>
+          <span class="market-item up"><strong>{{ risingCount }}</strong><span>上涨</span></span>
+          <span class="market-item down"><strong>{{ fallingCount }}</strong><span>下跌</span></span>
+        </div>
+      </div>
     </header>
 
-    <section id="top" class="hero">
-      <div class="hero-content">
-        <div class="eyebrow">重庆綦江近郊山野休闲场所</div>
-        <h1>綦江游子居</h1>
-        <p class="hero-subtitle">山野烧烤・休闲聚会・团建秘境</p>
-        <p class="hero-slogan">于烟火间相聚，在自然里归心。这里有开阔庭院、炭火香气、好友围坐，也有属于綦江近郊的一日自在。</p>
-        <div class="hero-actions">
-          <a class="btn primary" href="#contact">立即预订</a>
-          <a class="btn ghost" href="#packages">查看套餐</a>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="stat-card">
+          <div class="title">上证指数</div>
+          <div class="value" :class="marketChange >= 0 ? 'up' : 'down'">{{ indexValue }}</div>
+          <div class="sub">今日涨跌：{{ marketChange >= 0 ? '+' : '' }}{{ marketChange.toFixed(2) }}%</div>
+        </div>
+        <div class="stat-card">
+          <div class="title">深证成指</div>
+          <div class="value up">12,846.93</div>
+          <div class="sub">较昨收 +0.78%</div>
+        </div>
+        <div class="stat-card">
+          <div class="title">创业板指</div>
+          <div class="value down">2,571.04</div>
+          <div class="sub">较昨收 -0.36%</div>
+        </div>
+        <div class="stat-card">
+          <div class="title">科创50</div>
+          <div class="value up">1,021.18</div>
+          <div class="sub">较昨收 +1.12%</div>
         </div>
       </div>
     </section>
 
-    <section id="about" class="section">
-      <div class="inner about-grid">
-        <div class="image-frame">
-          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1300&q=82" alt="近郊庭院与自然环境" />
-        </div>
-        <div class="copy-panel">
-          <div class="section-head">
-            <p class="section-kicker">ABOUT US</p>
-            <h2>品牌故事・游子归心</h2>
-          </div>
-          <p>游子居坐落于重庆綦江 857 县道沿线，依托近郊山野与城郊田园场地，打造集户外烧烤、休闲娱乐、团建聚会于一体的综合型休闲空间。</p>
-          <p>我们坚持新鲜食材、用心烤制、舒适环境、真诚服务，让每一位来到这里的人，都能卸下疲惫，感受朋友相聚、家人相伴的温暖。</p>
-          <p>不求繁华喧嚣，只愿留住烟火温情。这就是綦江游子居，一处适合自驾抵达、当日休闲、夜宵小聚的山野归心之所。</p>
-          <div class="quote-line">山野烟火，归心之所。</div>
-        </div>
-      </div>
-    </section>
-
-    <section id="values" class="section values-band">
-      <div class="inner">
-        <div class="section-head">
-          <p class="section-kicker">CORE VALUES</p>
-          <h2>我们的初心・四大理念</h2>
-          <p class="section-lead">从场地到菜品，从娱乐到服务，游子居希望把一次聚餐做成一段轻松、温暖、值得回味的山野时光。</p>
-        </div>
-        <div class="value-grid">
-          <article class="value-card">
-            <div class="icon">山</div>
-            <h3>自然欢聚</h3>
-            <p class="card-text">近郊山野，绿植环绕，让聚会从城市节奏里慢下来，回到自然。</p>
-          </article>
-          <article class="value-card">
-            <div class="icon">火</div>
-            <h3>烟火温暖</h3>
-            <p class="card-text">以烧烤为媒，让炭火、香气与笑声共同组成每一次相聚的温度。</p>
-          </article>
-          <article class="value-card">
-            <div class="icon">鲜</div>
-            <h3>新鲜本味</h3>
-            <p class="card-text">当日新鲜食材，坚持现点现烤，让味道保留更直接的本真。</p>
-          </article>
-          <article class="value-card">
-            <div class="icon">心</div>
-            <h3>用心服务</h3>
-            <p class="card-text">整洁桌椅、舒适区域、贴心体验，让顾客像回家一样自在。</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="environment" class="section">
-      <div class="inner">
-        <div class="section-head">
-          <p class="section-kicker">ENVIRONMENT</p>
-          <h2>沉浸式山野休闲空间</h2>
-          <p class="section-lead">室内复古风包厢与露天庭院双区域，满足拍照、聚餐、团建、桌游、剧本杀和短途野炊等多种需求。</p>
-        </div>
-        <div class="gallery" aria-label="环境特色图片">
-          <figure class="gallery-item">
-            <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=1300&q=82" alt="户外庭院聚餐环境" />
-            <figcaption class="gallery-caption">露天庭院，绿植环绕</figcaption>
-          </figure>
-          <figure class="gallery-item">
-            <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=900&q=82" alt="炭火烧烤食材" />
-            <figcaption class="gallery-caption">现点现烤，烟火气足</figcaption>
-          </figure>
-          <figure class="gallery-item">
-            <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=900&q=82" alt="朋友户外聚会" />
-            <figcaption class="gallery-caption">朋友小聚，团建聚会</figcaption>
-          </figure>
-          <figure class="gallery-item">
-            <img src="https://images.unsplash.com/photo-1495195134817-aeb325a55b65?auto=format&fit=crop&w=900&q=82" alt="复古室内用餐空间" />
-            <figcaption class="gallery-caption">复古包厢，私密舒适</figcaption>
-          </figure>
-          <figure class="gallery-item">
-            <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=900&q=82" alt="开阔山野景色" />
-            <figcaption class="gallery-caption">近郊山野，开阔自在</figcaption>
-          </figure>
-        </div>
-        <p class="quote-line">有风景，有烟火，有自在，有欢聚。</p>
-      </div>
-    </section>
-
-    <section class="section business-section">
-      <div class="inner">
-        <div class="section-head">
-          <p class="section-kicker">BUSINESS</p>
-          <h2>主营项目・一站式休闲体验</h2>
-          <p class="section-lead">以户外炭火烧烤为核心，配套桌游、剧本杀、轻休闲与团建活动，是綦江本地网红聚餐和公司、同学聚会点位。</p>
-        </div>
-        <div class="business-grid">
-          <article class="business-card"><strong>01</strong><h3>户外炭火烧烤</h3><p class="card-text">主打日间休闲与夜宵场景，适合多人围炉共享。</p></article>
-          <article class="business-card"><strong>02</strong><h3>朋友家庭聚会</h3><p class="card-text">自驾方便，环境开阔，适合短途放松与家庭出游。</p></article>
-          <article class="business-card"><strong>03</strong><h3>公司班级团建</h3><p class="card-text">开阔空地与娱乐配套，承接中小型活动聚会。</p></article>
-          <article class="business-card"><strong>04</strong><h3>桌游剧本杀</h3><p class="card-text">免费桌游与剧本杀娱乐区，让聚会不止于吃饭。</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section id="packages" class="section">
-      <div class="inner">
-        <div class="section-head">
-          <p class="section-kicker">PACKAGES</p>
-          <h2>主流套餐・高性价比共享</h2>
-          <p class="section-lead">线上团购常态化，支持单独点餐与 100 元代金券散点消费。平台评级银牌商户，消费规则清晰安心。</p>
-        </div>
-        <div class="package-grid">
-          <article class="package-card">
-            <h3>4 人烧烤套餐</h3>
-            <p class="price">139 元 <small>原价 174 元</small></p>
-            <p class="card-text">鲜牛肉、鸡肉串、鸡翅、荤素烤串组合，适合朋友小聚、家庭轻松用餐。</p>
-            <div class="tag-list">
-              <span class="tag">4 人共享</span>
-              <span class="tag">荤素组合</span>
-              <span class="tag">轻聚餐推荐</span>
-            </div>
-          </article>
-          <article class="package-card featured">
-            <h3>6 人主推套餐</h3>
-            <p class="price">188 元 <small>原价 451 元</small></p>
-            <p class="card-text">双款把把串、霸王牛肉、原味大虾、各类素菜，合计 12 种食材，是团建和多人聚餐的性价比主推。</p>
-            <div class="tag-list">
-              <span class="tag">6 人共享</span>
-              <span class="tag">12 种食材</span>
-              <span class="tag">性价比主推</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="inner food-grid">
-        <div class="copy-panel">
-          <div class="section-head">
-            <p class="section-kicker">FOOD</p>
-            <h2>食材为本・味道为心</h2>
-          </div>
-          <p>游子居坚持当日新鲜食材、秘制配方和现点现烤，让烧烤保持热气、香气与鲜味。这里的菜品不追求复杂形式，更重视适合围坐分享的真实好味道。</p>
-          <div class="signature-list">
-            <div class="signature-item"><span></span>秘制辣鸡脚</div>
-            <div class="signature-item"><span></span>炭烤大虾</div>
-            <div class="signature-item"><span></span>烤脑花</div>
-            <div class="signature-item"><span></span>霸王牛肉</div>
-            <div class="signature-item"><span></span>烤豆腐与时令素菜</div>
-          </div>
-        </div>
-        <div class="image-frame food-image">
-          <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1300&q=82" alt="烧烤美食与烤串" />
-        </div>
-      </div>
-    </section>
-
-    <section class="section values-band">
-      <div class="inner">
-        <div class="section-head">
-          <p class="section-kicker">SCENES</p>
-          <h2>每一种相聚，都适合来游子居</h2>
-        </div>
-        <div class="scene-grid">
-          <div class="scene-card">朋友聚餐</div>
-          <div class="scene-card">家庭短途休闲</div>
-          <div class="scene-card">中小型公司团建</div>
-          <div class="scene-card">班级同学聚会</div>
-          <div class="scene-card">生日派对</div>
-          <div class="scene-card">近郊一日简游</div>
-          <div class="scene-card">桌游剧本杀</div>
-          <div class="scene-card">夜宵烧烤</div>
-        </div>
-        <div class="rules">
-          <div class="rule">线上团购券随时可退</div>
-          <div class="rule">过期未核销自动全额退款</div>
-          <div class="rule">可单点或购买代金券消费</div>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="section contact">
-      <div class="inner contact-grid">
-        <div>
-          <p class="section-kicker">CONTACT</p>
-          <h2>地址与预订</h2>
-          <p class="section-lead">自驾抵达更方便，适合当日消费、短途休闲和夜宵聚会。导航精准定位与营业时间可在上线前补充到本板块。</p>
-        </div>
-        <div class="contact-box">
-          <h3>綦江游子居</h3>
-          <p class="card-text">山野烧烤・休闲聚会・团建秘境</p>
-          <div class="contact-list">
-            <div class="contact-item">
-              <b>地址</b>
-              重庆綦江区 857 县道沿线・近郊山野片区
-            </div>
-            <div class="contact-item">
-              <b>亮点</b>
-              自驾方便、周边开阔、露天庭院、室内复古包厢
-            </div>
-            <div class="contact-item">
-              <b>预约</b>
-              支持团购预订、到店消费、单点与代金券散点消费
-            </div>
-            <div class="contact-item">
-              <b>补充信息</b>
-              建议上线前补充导航精准定位、联系电话、营业时间与团建预约方式
+    <main class="main">
+      <div class="container layout">
+        <aside class="panel side-panel">
+          <div class="panel-title">股票分类</div>
+          <div class="category-list">
+            <div
+              v-for="item in categories"
+              :key="item.key"
+              class="category-item"
+              :class="{ active: activeCategory === item.key }"
+              @click="activeCategory = item.key"
+            >
+              <span>{{ item.name }}</span>
+              <span>{{ categoryCounts[item.key] }} 只</span>
             </div>
           </div>
-          <div class="hero-actions" style="justify-content:flex-start;margin-top:28px">
-            <a class="btn primary" href="#packages">查看团购套餐</a>
-          </div>
-        </div>
-      </div>
-    </section>
+          <div class="footer-note">点击分类可快速筛选对应板块股票。</div>
+        </aside>
 
-    <footer class="footer">
-      <b>綦江游子居</b>
-      <span>山野烟火，归心之所。© 企业文化宣传详情页</span>
-    </footer>
-  </main>
+        <section class="panel content-panel">
+          <div class="toolbar">
+            <div>
+              <div class="panel-title" style="margin-bottom:6px;">股票数据表格</div>
+              <div class="meta">支持分页、排序、搜索与红涨绿跌高亮显示。</div>
+            </div>
+            <div class="badge">当前筛选：{{ activeCategoryName }}</div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="stock-table">
+              <thead>
+                <tr>
+                  <th @click="setSort('code')">代码 <span class="sort-indicator">{{ sortIcon('code') }}</span></th>
+                  <th @click="setSort('name')">名称 <span class="sort-indicator">{{ sortIcon('name') }}</span></th>
+                  <th @click="setSort('latestPrice')">最新价 <span class="sort-indicator">{{ sortIcon('latestPrice') }}</span></th>
+                  <th @click="setSort('changePct')">涨跌幅 <span class="sort-indicator">{{ sortIcon('changePct') }}</span></th>
+                  <th @click="setSort('volume')">成交量 <span class="sort-indicator">{{ sortIcon('volume') }}</span></th>
+                  <th @click="setSort('open')">今开 <span class="sort-indicator">{{ sortIcon('open') }}</span></th>
+                  <th @click="setSort('prevClose')">昨收 <span class="sort-indicator">{{ sortIcon('prevClose') }}</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="row in pagedStocks" :key="row.code">
+                  <td data-label="代码" class="code">{{ row.code }}</td>
+                  <td data-label="名称" style="font-weight:700;">{{ row.name }}</td>
+                  <td data-label="最新价" class="price" :class="priceClass(row.changePct)">{{ row.latestPrice.toFixed(2) }}</td>
+                  <td data-label="涨跌幅" :class="changeClass(row.changePct)">{{ row.changePct >= 0 ? '+' : '' }}{{ row.changePct.toFixed(2) }}%</td>
+                  <td data-label="成交量" class="volume">{{ formatVolume(row.volume) }}</td>
+                  <td data-label="今开" class="open">{{ row.open.toFixed(2) }}</td>
+                  <td data-label="昨收" class="prev">{{ row.prevClose.toFixed(2) }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="pagination">
+            <div class="meta">
+              共 {{ filteredStocks.length }} 只股票，当前显示第 {{ currentPage }} / {{ totalPages }} 页
+            </div>
+            <div class="pager">
+              <button @click="currentPage = 1" :disabled="currentPage === 1">首页</button>
+              <button @click="currentPage--" :disabled="currentPage === 1">上一页</button>
+              <button
+                v-for="page in pageList"
+                :key="page"
+                @click="currentPage = page"
+                :style="page === currentPage ? 'border-color: rgba(31,94,255,.35); background: rgba(31,94,255,.08); color: var(--brand); font-weight:700;' : ''"
+              >
+                {{ page }}
+              </button>
+              <button @click="currentPage++" :disabled="currentPage === totalPages">下一页</button>
+              <button @click="currentPage = totalPages" :disabled="currentPage === totalPages">尾页</button>
+              <select v-model.number="pageSize">
+                <option :value="5">5 条/页</option>
+                <option :value="8">8 条/页</option>
+                <option :value="10">10 条/页</option>
+                <option :value="15">15 条/页</option>
+              </select>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <script src="https://unpkg.com/element-plus/dist/index.full.min.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/element-plus/dist/index.css">
+  <script>
+    const { createApp, computed, ref, watch } = Vue;
+
+    createApp({
+      setup() {
+        const indexValue = ref('3,286.34');
+        const marketChange = ref(0.86);
+        const keyword = ref('');
+        const activeCategory = ref('all');
+        const currentPage = ref(1);
+        const pageSize = ref(8);
+        const sortKey = ref('changePct');
+        const sortOrder = ref('desc');
+
+        const categories = [
+          { key: 'all', name: '全部市场' },
+          { key: 'sh', name: '沪深A股' },
+          { key: 'cyb', name: '创业板' },
+          { key: 'kcb', name: '科创板' }
+        ];
+
+        const stocks = ref([
+          { code: '600519', name: '贵州茅台', market: 'sh', latestPrice: 1732.60, changePct: 1.48, volume: 321200, open: 1711.32, prevClose: 1707.30 },
+          { code: '601318', name: '中国平安', market: 'sh', latestPrice: 46.82, changePct: -0.72, volume: 1824300, open: 47.10, prevClose: 47.16 },
+          { code: '600036', name: '招商银行', market: 'sh', latestPrice: 35.26, changePct: 0.43, volume: 1557900, open: 35.10, prevClose: 35.11 },
+          { code: '000001', name: '平安银行', market: 'sh', latestPrice: 11.89, changePct: -1.02, volume: 2675400, open: 12.00, prevClose: 12.01 },
+          { code: '000858', name: '五粮液', market: 'sh', latestPrice: 132.47, changePct: 2.14, volume: 985400, open: 130.10, prevClose: 129.69 },
+          { code: '300750', name: '宁德时代', market: 'cyb', latestPrice: 218.39, changePct: 3.12, volume: 2033400, open: 213.20, prevClose: 211.80 },
+          { code: '300760', name: '迈瑞医疗', market: 'cyb', latestPrice: 274.12, changePct: -0.55, volume: 442300, open: 275.80, prevClose: 275.63 },
+          { code: '300059', name: '东方财富', market: 'cyb', latestPrice: 16.86, changePct: 0.91, volume: 3928400, open: 16.72, prevClose: 16.71 },
+          { code: '688981', name: '中芯国际', market: 'kcb', latestPrice: 39.65, changePct: 4.28, volume: 2901700, open: 38.20, prevClose: 38.03 },
+          { code: '688256', name: '寒武纪', market: 'kcb', latestPrice: 121.46, changePct: -2.06, volume: 731200, open: 124.00, prevClose: 124.02 },
+          { code: '688012', name: '中微公司', market: 'kcb', latestPrice: 162.38, changePct: 1.06, volume: 510600, open: 160.20, prevClose: 160.68 },
+          { code: '688111', name: '金山办公', market: 'kcb', latestPrice: 289.90, changePct: -0.34, volume: 185400, open: 291.20, prevClose: 290.89 },
+          { code: '601899', name: '紫金矿业', market: 'sh', latestPrice: 18.44, changePct: 0.18, volume: 5228800, open: 18.36, prevClose: 18.41 },
+          { code: '600276', name: '恒瑞医药', market: 'sh', latestPrice: 40.73, changePct: 1.22, volume: 1100200, open: 40.10, prevClose: 40.24 },
+          { code: '300502', name: '新易盛', market: 'cyb', latestPrice: 92.58, changePct: 5.36, volume: 1427700, open: 88.00, prevClose: 87.86 }
+        ]);
+
+        const categoryCounts = computed(() => ({
+          all: stocks.value.length,
+          sh: stocks.value.filter(item => item.market === 'sh').length,
+          cyb: stocks.value.filter(item => item.market === 'cyb').length,
+          kcb: stocks.value.filter(item => item.market === 'kcb').length
+        }));
+
+        const activeCategoryName = computed(() => categories.find(item => item.key === activeCategory.value)?.name || '全部市场');
+
+        const risingCount = computed(() => stocks.value.filter(item => item.changePct > 0).length);
+        const fallingCount = computed(() => stocks.value.filter(item => item.changePct < 0).length);
+
+        const filteredStocks = computed(() => {
+          const kw = keyword.value.toLowerCase();
+          return stocks.value
+            .filter(item => activeCategory.value === 'all' ? true : item.market === activeCategory.value)
+            .filter(item => {
+              if (!kw) return true;
+              return item.code.includes(kw) || item.name.toLowerCase().includes(kw);
+            })
+            .sort((a, b) => {
+              const aValue = a[sortKey.value];
+              const bValue = b[sortKey.value];
+              if (typeof aValue === 'string') {
+                return sortOrder.value === 'asc' ? aValue.localeCompare(bValue) : bValue.localeCompare(aValue);
+              }
+              return sortOrder.value === 'asc' ? aValue - bValue : bValue - aValue;
+            });
+        });
+
+        const totalPages = computed(() => Math.max(1, Math.ceil(filteredStocks.value.length / pageSize.value)));
+
+        const pagedStocks = computed(() => {
+          const start = (currentPage.value - 1) * pageSize.value;
+          return filteredStocks.value.slice(start, start + pageSize.value);
+        });
+
+        const pageList = computed(() => {
+          const pages = [];
+          const start = Math.max(1, currentPage.value - 2);
+          const end = Math.min(totalPages.value, start + 4);
+          for (let i = start; i <= end; i++) pages.push(i);
+          return pages;
+        });
+
+        function setSort(key) {
+          if (sortKey.value === key) {
+            sortOrder.value = sortOrder.value === 'asc' ? 'desc' : 'asc';
+          } else {
+            sortKey.value = key;
+            sortOrder.value = key === 'code' || key === 'name' ? 'asc' : 'desc';
+          }
+        }
+
+        function sortIcon(key) {
+          if (sortKey.value !== key) return '↕';
+          return sortOrder.value === 'asc' ? '↑' : '↓';
+        }
+
+        function changeClass(changePct) {
+          if (changePct > 0) return 'up';
+          if (changePct < 0) return 'down';
+          return 'neutral';
+        }
+
+        function priceClass(changePct) {
+          return changeClass(changePct);
+        }
+
+        function formatVolume(num) {
+          return new Intl.NumberFormat('zh-CN').format(num);
+        }
+
+        watch([keyword, activeCategory, pageSize], () => {
+          currentPage.value = 1;
+        });
+
+        watch(filteredStocks, () => {
+          if (currentPage.value > totalPages.value) currentPage.value = totalPages.value;
+        });
+
+        return {
+          indexName: '上证指数',
+          indexValue,
+          marketChange,
+          keyword,
+          categories,
+          stocks,
+          activeCategory,
+          activeCategoryName,
+          categoryCounts,
+          risingCount,
+          fallingCount,
+          currentPage,
+          pageSize,
+          sortKey,
+          sortOrder,
+          filteredStocks,
+          pagedStocks,
+          totalPages,
+          pageList,
+          setSort,
+          sortIcon,
+          changeClass,
+          priceClass,
+          formatVolume
+        };
+      }
+    }).mount('#app');
+  </script>
 </body>
 </html>
